@@ -16,7 +16,7 @@ const TONES = [
   "linear-gradient(160deg,#ece8e1,#d9d0c3)"
 ];
 
-// Catálogo de respaldo: se usa solo si Supabase no está configurado o no responde.
+// Último respaldo: se usa solo si no responden ni Supabase ni la copia catalogo/productos.json.
 // Con Supabase activo, los productos se cargan desde el panel admin (admin.html).
 const LOCAL_PRODUCTS = [
   {
@@ -79,8 +79,8 @@ const store = {
   }
 };
 
-let PRODUCTS = db ? [] : LOCAL_PRODUCTS;
-let loading = !!db;
+let PRODUCTS = [];
+let loading = true;
 let cart = store.get("azura-cart", {});      // { productId: qty }
 let favs = new Set(store.get("azura-favs", []));
 let activeCat = "todos";
@@ -439,19 +439,29 @@ function toast(msg) {
 
 // ===== Productos desde Supabase =====
 async function loadProducts() {
-  if (!db) return;
-  const { data, error } = await db
-    .from("products")
-    .select("*")
-    .eq("visible", true)
-    .order("sort_order")
-    .order("id");
-  if (error) {
-    console.error("No se pudieron cargar los productos:", error.message);
-    PRODUCTS = LOCAL_PRODUCTS;
-  } else {
-    PRODUCTS = data.map(fromRow);
+  let rows = null;
+  if (db) {
+    try {
+      const { data, error } = await db
+        .from("products")
+        .select("*")
+        .eq("visible", true)
+        .order("sort_order")
+        .order("id");
+      if (error) throw error;
+      rows = data;
+    } catch (err) {
+      console.error("No se pudieron cargar los productos:", err.message);
+    }
   }
+  // Si Supabase no responde: copia del catálogo que guarda la tarea automática
+  if (!rows) {
+    try {
+      const res = await fetch("catalogo/productos.json", { cache: "no-cache" });
+      if (res.ok) rows = await res.json();
+    } catch {}
+  }
+  PRODUCTS = rows?.length ? rows.map(fromRow) : LOCAL_PRODUCTS;
   loading = false;
   renderCategories();
   renderFilters();
@@ -567,4 +577,4 @@ renderFilters();
 renderProducts();
 renderCart();
 bindEvents();
-if (db) loadProducts(); else handleHash();
+loadProducts();

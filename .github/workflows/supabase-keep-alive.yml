@@ -30,6 +30,23 @@ jobs:
             exit 1
           fi
 
+      # Copia del catálogo dentro de la web: la tienda la muestra si Supabase se cae.
+      # Solo se guarda (y Netlify publica) cuando cambió algún producto o foto.
+      - name: Copia del catálogo
+        uses: actions/checkout@v4
+      - name: Guardar copia si cambió
+        env:
+          SUPABASE_URL: https://kzzflxqonistdcpgnjkm.supabase.co
+          SUPABASE_KEY: sb_publishable_-VtCfa0IoKlcB31UBqUtzQ_lOOrDTcT
+        run: |
+          python .github/scripts/copia-catalogo.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalogo
+          git diff --cached --quiet && { echo "El catálogo no cambió"; exit 0; }
+          git commit -m "Copia del catálogo"
+          git push
+
       # GitHub apaga las tareas programadas si el repositorio pasa 60 días sin cambios.
       # Una vez por mes se guarda una marca de actividad para evitarlo.
       # "[skip netlify]" evita que Netlify vuelva a publicar la web por este cambio.
