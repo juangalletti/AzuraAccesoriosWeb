@@ -185,25 +185,24 @@ function cartLines() {
     .filter(l => l.product && !isOut(l.product));
 }
 
-// ===== Promo por cantidad =====
-const promoTier = count => PROMO.active ? PROMO.tiers.find(t => count >= t.min) : undefined;
+// ===== Promo por monto =====
+const promoTier = subtotal => PROMO.active ? PROMO.tiers.find(t => subtotal >= t.min) : undefined;
 
 function cartSummary() {
   const lines = cartLines();
   const count = lines.reduce((s, l) => s + l.qty, 0);
   const subtotal = lines.reduce((s, l) => s + l.qty * l.product.price, 0);
-  const pct = promoTier(count)?.pct ?? 0;
+  const pct = promoTier(subtotal)?.pct ?? 0;
   const discount = Math.round(subtotal * pct / 100);
   return { lines, count, subtotal, pct, discount, total: subtotal - discount };
 }
 
 // Texto que invita a sumar productos para llegar al siguiente descuento
-function promoHint(count) {
-  if (!PROMO.active || !count) return "";
-  const next = [...PROMO.tiers].reverse().find(t => count < t.min);
+function promoHint(subtotal) {
+  if (!PROMO.active || !subtotal) return "";
+  const next = [...PROMO.tiers].reverse().find(t => subtotal < t.min);
   if (!next) return "";
-  const n = next.min - count;
-  return `Sumá ${n} producto${n > 1 ? "s" : ""} más y llevate <strong>${next.pct}% OFF</strong>`;
+  return `Te faltan ${money(next.min - subtotal)} para llevarte <strong>${next.pct}% OFF</strong>`;
 }
 
 function renderCart() {
@@ -231,7 +230,7 @@ function renderCart() {
       </div>`).join("")
     : `<p class="cart__empty">Tu carrito está vacío.<br>¡Descubrí nuestras piezas favoritas!</p>`;
 
-  const hint = promoHint(count);
+  const hint = promoHint(subtotal);
   $(".cart__promo").innerHTML = !lines.length ? "" :
     (pct ? `<div class="cart__row"><span>Subtotal</span><span>${money(subtotal)}</span></div>
             <div class="cart__row cart__row--promo"><span>${PROMO.name} (${pct}% OFF)</span><span>−${money(discount)}</span></div>` : "") +
@@ -381,7 +380,7 @@ function openSheet(id) {
       <ul class="pmodal__facts">
         <li>${p.material === "plata" ? "Plata: guardala seca y lejos de perfumes para que mantenga el brillo" : "Acero blanco: no se oxida ni se pone negro"}</li>
         <li>Envío a domicilio o entrega a acordar con nosotras</li>
-        ${PROMO.active ? `<li>${PROMO.name}: 2 productos 30% OFF · 4 o más 50% OFF (${PROMO.untilText})</li>` : ""}
+        ${PROMO.active ? `<li>${PROMO.name}: ${promoText()} (${PROMO.untilText})</li>` : ""}
       </ul>
       <div class="pmodal__actions">
         <button class="btn btn--primary btn--block" data-sheet-add="${p.id}" ${isOut(p) ? "disabled" : ""}>${isOut(p) ? "Agotado" : "Agregar al carrito"}</button>
@@ -564,9 +563,26 @@ function bindEvents() {
 // ===== Inicio =====
 const BASE_TITLE = document.title;
 if (PROMO.active) {
+  // Cuadros de descuento (de menor a mayor) para el cartel de la página y el aviso emergente
+  const tiers = [...PROMO.tiers].reverse().map((t, i, all) =>
+    `<div class="promo__tier${i === all.length - 1 ? " promo__tier--top" : ""}">
+      <strong>${t.pct}%<small>OFF</small></strong><span>comprando desde ${money(t.min)}</span>
+    </div>`).join("");
+  document.querySelectorAll(".promo__tiers").forEach(el => el.innerHTML = tiers);
+  document.querySelectorAll(".promo__name").forEach(el => el.textContent = PROMO.name);
+  document.querySelectorAll(".promo__until").forEach(el => el.textContent = `Válida ${PROMO.untilText}.`);
   $(".promo").hidden = false;
-  $(".promo__until").textContent = `Válida ${PROMO.untilText}.`;
-  $(".topbar").textContent = `${$(".topbar").dataset.promoText} · ${PROMO.untilText}`;
+  $(".topbar").textContent = `🎁 ${PROMO.name}: ${promoText()} · ${PROMO.untilText}`;
+
+  // Aviso emergente: una vez por visita
+  const pop = $(".promo-pop");
+  let seen = false;
+  try { seen = sessionStorage.getItem("azura-promo-pop") === PROMO.name; } catch {}
+  if (!seen && !location.hash.startsWith("#producto-")) {
+    setTimeout(() => { if (!document.querySelector("dialog[open]")) pop.showModal(); }, 1200);
+  }
+  pop.addEventListener("close", () => { try { sessionStorage.setItem("azura-promo-pop", PROMO.name); } catch {} });
+  pop.addEventListener("click", e => { if (e.target === pop || e.target.closest("[data-pop-close]")) pop.close(); });
 }
 $("#material").innerHTML = `<option value="todos">Todos</option>` +
   MATERIALS.map(m => `<option value="${m.id}">${m.name}</option>`).join("");

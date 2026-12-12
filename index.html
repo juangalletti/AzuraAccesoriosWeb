@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Azura · Joyas y Accesorios</title>
-  <meta name="description" content="Joyas de acero blanco y plata para mujer: collares, aros, anillos y pulseras. Stand los domingos en Casino Magic Neuquén.">
+  <meta name="description" content="Joyas de acero blanco y plata para mujer: collares, aros, anillos y pulseras. Envíos desde Neuquén a todo el país.">
   <meta name="theme-color" content="#fbf7f4">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Azura">
   <meta property="og:title" content="Azura · Joyas de acero blanco">
-  <meta property="og:description" content="Collares, aros, anillos y pulseras de acero blanco. Stand todos los domingos de 15 a 22 h en Casino Magic Neuquén.">
+  <meta property="og:description" content="Collares, aros, anillos y pulseras de acero blanco y plata. Envíos desde Neuquén a todo el país.">
   <meta property="og:url" content="https://azuraaccesorios.netlify.app/">
   <meta property="og:image" content="https://azuraaccesorios.netlify.app/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 </head>
 <body>
 
-  <div class="topbar" data-promo-text="🎉 Promo inauguración: 2 productos 30% OFF · 4 o más 50% OFF">Encontranos todos los domingos de 15 a 22 h en Casino Magic Neuquén</div>
+  <div class="topbar">Envíos a todo el país · Gratis en Neuquén desde $20.000</div>
 
   <header class="header">
     <div class="container header__inner">
@@ -42,7 +42,6 @@
         <a href="#categorias">Categorías</a>
         <a href="#tienda">Tienda</a>
         <a href="#nosotras">Nosotras</a>
-        <a href="#visitanos">Visitanos</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <button class="icon-btn cart-toggle" aria-label="Abrir carrito">
@@ -77,18 +76,15 @@
       </div>
     </section>
 
-    <!-- Promo inauguración (se muestra si PROMO.active en config.js) -->
+    <!-- Promo (se muestra si PROMO.active en config.js; montos y % salen de ahí) -->
     <section class="promo container" hidden>
       <div class="promo__inner">
         <div class="promo__text">
-          <p class="eyebrow">Promo inauguración</p>
-          <h2>Estrenamos web y lo festejamos con vos</h2>
-          <p>El descuento se aplica solo en el carrito. Combiná collares, pulseras y todo lo que quieras. <strong class="promo__until"></strong></p>
+          <p class="eyebrow promo__name"></p>
+          <h2>Este diciembre, regalá y regalate brillo</h2>
+          <p>El descuento se aplica solo en el carrito según el total de tu compra. Ideal para los regalos de las fiestas. <strong class="promo__until"></strong></p>
         </div>
-        <div class="promo__tiers">
-          <div class="promo__tier"><strong>30%<small>OFF</small></strong><span>llevando 2 productos</span></div>
-          <div class="promo__tier promo__tier--top"><strong>50%<small>OFF</small></strong><span>llevando 4 o más</span></div>
-        </div>
+        <div class="promo__tiers"></div>
         <a href="#tienda" class="btn btn--primary promo__cta">Elegir mis productos</a>
       </div>
     </section>
@@ -186,30 +182,6 @@
       </div>
     </section>
 
-    <!-- Stand -->
-    <section id="visitanos" class="section container visit">
-      <div class="visit__info">
-        <p class="eyebrow">Visitanos</p>
-        <h2>Vení a conocernos en nuestro stand</h2>
-        <p>Probate las piezas, mirá todos los modelos en persona y llevate tu favorita en el momento. Tenemos collares, aros, anillos y pulseras.</p>
-        <ul class="visit__details">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div><strong>Todos los domingos</strong><span>de 15 a 22 h</span></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            <div><strong>Casino Magic Neuquén</strong><span>Neuquén capital</span></div>
-          </li>
-        </ul>
-        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Casino+Magic+Neuqu%C3%A9n" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-      <div class="visit__gallery">
-        <img src="img/stand-1.jpg" alt="Bandeja con collares de dijes de colores en el stand de Azura" loading="lazy">
-        <img src="img/stand-2.jpg" alt="Exhibidores con aros, anillos y pulseras en el stand de Azura" loading="lazy">
-      </div>
-    </section>
-
     <!-- Testimonios -->
     <section class="section container">
       <div class="section__head">
@@ -244,7 +216,7 @@
     <div class="container footer__inner">
       <div>
         <a href="#" class="logo logo--light">Azura<span>joyas &amp; accesorios</span></a>
-        <p>Joyas y accesorios para mujer.<br>Stand: Casino Magic Neuquén<br>Domingos de 15 a 22 h</p>
+        <p>Joyas y accesorios para mujer.<br>Neuquén · Envíos a todo el país</p>
       </div>
       <div>
         <h3>Tienda</h3>
@@ -346,6 +318,18 @@
   </aside>
 
   <!-- Ficha de producto -->
+  <!-- Cartel emergente de la promo (lo muestra script.js si PROMO.active) -->
+  <dialog class="promo-pop" aria-labelledby="promo-pop-title">
+    <button class="icon-btn promo-pop__close" data-pop-close aria-label="Cerrar">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="eyebrow promo__name"></p>
+    <h2 id="promo-pop-title">Descuentos de diciembre</h2>
+    <div class="promo__tiers"></div>
+    <p class="promo-pop__note">Se aplica solo en el carrito. <span class="promo__until"></span></p>
+    <a href="#tienda" class="btn btn--primary btn--block" data-pop-close>Ver productos</a>
+  </dialog>
+
   <dialog class="pmodal" aria-labelledby="pmodal-name">
     <button type="button" class="icon-btn pmodal__close" aria-label="Cerrar">
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>

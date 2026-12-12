@@ -10,19 +10,25 @@ const WHATSAPP_NUMBER = "5492995131264"; // 299 513-1264 (formato internacional:
 const FREE_SHIPPING_NEUQUEN = 20000;   // Neuquén
 const FREE_SHIPPING_PAIS = 60000;      // resto del país
 
-// Promo por cantidad de productos en el carrito.
-// Se apaga sola al llegar a "until" (hora de Argentina). Para cortarla antes: enabled: false.
+// Promo por monto de compra (subtotal del carrito).
+// Rige entre "from" y "until" (hora de Argentina) y se apaga sola. Para cortarla antes: enabled: false.
 const PROMO = {
   enabled: true,
-  until: "2026-11-07T00:00:00-03:00", // dura hasta el viernes 6/11 inclusive
-  untilText: "hasta el viernes 6/11",
-  name: "Promo inauguración",
-  tiers: [               // de mayor a menor cantidad
-    { min: 4, pct: 50 }, // 4 o más productos: 50% OFF
-    { min: 2, pct: 30 }  // 2 o 3 productos: 30% OFF
+  from: "2026-12-01T00:00:00-03:00",
+  until: "2027-01-01T00:00:00-03:00",  // todo diciembre
+  untilText: "todo diciembre",
+  name: "Promo diciembre",
+  tiers: [                   // de mayor a menor monto
+    { min: 50000, pct: 30 }, // desde $50.000: 30% OFF
+    { min: 30000, pct: 20 }  // desde $30.000: 20% OFF
   ],
-  get active() { return this.enabled && Date.now() < Date.parse(this.until); }
+  get active() {
+    const now = Date.now();
+    return this.enabled && now >= Date.parse(this.from) && now < Date.parse(this.until);
+  }
 };
+// Texto corto de la promo, ej. "20% OFF desde $30.000 · 30% OFF desde $50.000"
+const promoText = () => [...PROMO.tiers].reverse().map(t => `${t.pct}% OFF desde ${money(t.min)}`).join(" · ");
 
 // code: prefijo del código de producto (ej. COL-28)
 const CATEGORIES = [
